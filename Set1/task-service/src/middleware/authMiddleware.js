@@ -12,7 +12,7 @@ module.exports = function requireAuth(req, res, next) {
     next();
   } catch (err) {
     // ส่ง log JWT error ไปยัง Log Service (fire-and-forget)
-    fetch('http://log-service:3003/api/logs/internal', {
+    fetch('http://log-service:3004/api/logs/internal', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

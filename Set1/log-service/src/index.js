@@ -4,7 +4,7 @@ const cors    = require('cors');
 const { Pool } = require('pg');
 
 const app  = express();
-const PORT = process.env.PORT || 3003;
+const PORT = process.env.PORT || 3004;  // Railway: log-service listens on port 3004
 
 app.use(cors());
 app.use(express.json());
@@ -164,6 +164,9 @@ async function start() {
       await new Promise(r => setTimeout(r, 3000));
     }
   }
-  app.listen(PORT, () => console.log(`[log-service] Running on :${PORT}`));
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`[log-service] 🚀 Running on 0.0.0.0:${PORT}`);
+    console.log(`[log-service] JWT_SECRET: ${process.env.JWT_SECRET ? '✅ Set' : '❌ Not set'}`);
+  });
 }
 start();

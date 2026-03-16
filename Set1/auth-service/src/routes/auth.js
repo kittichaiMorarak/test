@@ -10,7 +10,7 @@ const DUMMY_BCRYPT_HASH = '$2b$10$CwTycUXWue0Thq9StjUM0uJ8y0R6VQwWi4KFOeFHrgb3R0
 // ── Helper: ส่ง log ไปที่ Log Service ────────────────────────────────
 async function logEvent({ service='auth-service', level, event, userId, ip, method, path, statusCode, message, meta }) {
   try {
-    await fetch(`http://log-service:3003/api/logs/internal`, {
+    await fetch(`http://log-service:3004/api/logs/internal`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

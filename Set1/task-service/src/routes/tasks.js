@@ -7,7 +7,7 @@ const router = express.Router();
 // Helper สำหรับส่ง Log
 async function logEvent({ level, event, userId, ip, method, path, statusCode, message, meta }) {
   try {
-    await fetch('http://log-service:3003/api/logs/internal', {
+    await fetch('http://log-service:3004/api/logs/internal', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -28,19 +28,17 @@ router.get('/', async (req, res) => {
     const userId = req.user.id || req.user.sub;
 
     if (req.user.role === 'admin') {
+      // Admin: fetch all tasks
       result = await pool.query(`
-        SELECT t.*, u.username 
-        FROM tasks t 
-        JOIN users u ON t.user_id = u.id 
-        ORDER BY t.created_at DESC
+        SELECT * FROM tasks
+        ORDER BY created_at DESC
       `);
     } else {
+      // User: fetch own tasks only
       result = await pool.query(`
-        SELECT t.*, u.username 
-        FROM tasks t 
-        JOIN users u ON t.user_id = u.id 
-        WHERE t.user_id = $1 
-        ORDER BY t.created_at DESC
+        SELECT * FROM tasks
+        WHERE user_id = $1
+        ORDER BY created_at DESC
       `, [userId]);
     }
     res.json({ tasks: result.rows, count: result.rowCount });
