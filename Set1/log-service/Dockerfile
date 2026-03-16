@@ -1,20 +1,15 @@
-FROM node:20-alpine
+FROM node:18
 
 WORKDIR /app
 
 COPY package*.json ./
+RUN npm install
 
-RUN npm install --omit=dev
+COPY . .
 
-COPY src/ ./src/
+EXPOSE 3004
 
-RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+HEALTHCHECK --interval=10s --timeout=3s --retries=5 \
+ CMD wget -qO- http://localhost:3004/api/logs/health || exit 1
 
-USER appuser
-
-EXPOSE 3003
-
-HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
-CMD wget -qO- http://localhost:3003/api/logs/health || exit 1
-
-CMD ["node", "src/index.js"]
+CMD ["node","src/index.js"]
